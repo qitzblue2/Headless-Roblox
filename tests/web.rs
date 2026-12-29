@@ -83,7 +83,9 @@ async fn failures_are_reported_as_what_they_are() {
     assert!(matches!(d.universe_of(7).await, Err(ApiError::Timeout)));
     assert!(matches!(d.universe_of(8).await, Err(ApiError::NotFound)));
 
-    let closed = Discovery::new(http(), "http://127.0.0.1:1", "http://127.0.0.1:1");
+    // Windows retries a refused connection for about two seconds before reporting it.
+    let patient = Http::new(Duration::from_secs(10)).unwrap();
+    let closed = Discovery::new(patient, "http://127.0.0.1:1", "http://127.0.0.1:1");
     assert!(matches!(closed.universe_of(1).await, Err(ApiError::Network(_))));
 }
 

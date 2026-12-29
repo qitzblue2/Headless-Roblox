@@ -31,7 +31,7 @@ as done only after the server has answered.
 
 ## Build
 
-Needs Rust 1.88 or newer and a C compiler (on Debian/Ubuntu: `build-essential` and `cmake`).
+Needs Rust 1.95 or newer and a C compiler (on Debian/Ubuntu: `build-essential` and `cmake`).
 
 ```bash
 cargo build --release
