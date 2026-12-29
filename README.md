@@ -7,7 +7,11 @@ Player, no rendering, no GPU.
 
 **RCC cannot join arbitrary experiences as a player.** Roblox game servers start replication only
 after the client answers an anti-cheat challenge, and answering it from another program would be
-an anti-cheat bypass. [docs/FEASIBILITY.md](docs/FEASIBILITY.md) has the research and sources.
+an anti-cheat bypass. Roblox also prohibits alternative clients by name.
+[docs/FEASIBILITY.md](docs/FEASIBILITY.md) has the research and sources.
+
+**Before distributing RCC**, read the section "What the announcement means for RCC itself" there:
+the search and server list commands may count as replicating Roblox's catalog discovery.
 
 | | Any experience | Experiences you control |
 |---|---|---|

@@ -15,6 +15,38 @@ Researched 2026-12-29. Every claim carries one of these labels:
 | Does RCC join as a player? | **No, and it will not claim to.** |
 | Is there a permitted way to have a live session with a running server? | **Yes, for experiences you control**, through Open Cloud. RCC implements this. |
 
+## Public experiences: follow-up research
+
+Question: can RCC join experiences the user does not own, without exploits, as a normal player would?
+
+Ownership is not a rule RCC adds. Joining a *public* experience as a player needs the native
+join, and every route to it was checked:
+
+| Route | Result |
+|---|---|
+| Open Cloud or OAuth | No join operation in the published reference or scope list. OAuth proves who you are; it does not give a game connection. |
+| Join service without a session | Observed: one anonymous request to `gamejoin.roblox.com/v1/join-game` returned "Unable to join Game 211" and no ticket. |
+| Independent native client | Stopped by the `0x9B` anti-cheat challenge (section 1), however the client is written and whatever it is used for. |
+| Permission from Roblox | **Explicitly refused.** Staff announcement, 11 Dec 2026 [11]: "A specific callout on alternative clients: Do not build them. They violate our Terms, and Roblox will actively seek to block their distribution." |
+| Official client, started through a deep link | Permitted and documented [12], including `gameInstanceId` for one server. It runs the graphical client, so it does not meet the headless requirement. |
+
+So the limit is not only missing documentation. An independent client for public experiences is
+prohibited by name, and cannot work without an anti-cheat bypass. The architecture is therefore
+unchanged: live sessions use Open Cloud, which the same announcement lists as permitted, and
+Open Cloud sessions need the experience owner's API key and companion script. An owner who is not
+you can also set this up and issue you a key.
+
+### What the announcement means for RCC itself
+
+It defines an alternative client as one that "replicates or replaces one or more core features of
+the Roblox app experience (e.g., Roblox catalog discovery)", and also prohibits automating gameplay.
+
+- The Open Cloud session features are on the permitted side.
+- **`/search`, `/place` and `/servers` are at risk**, because they resemble catalog discovery.
+- The name "Roblox Console Client" and the description "client for Roblox" invite the same reading.
+
+These should be reconsidered before RCC is distributed.
+
 ## 1. The native join path
 
 | Step | What is known | Source |
@@ -127,3 +159,5 @@ MFA and CAPTCHA happen on Roblox's own page in your browser. RCC never sees them
 8. https://create.roblox.com/docs/cloud/guides/memory-stores/sorted-map
 9. https://create.roblox.com/docs/cloud/auth/oauth2-overview
 10. https://create.roblox.com/docs/cloud/auth/api-keys
+11. https://devforum.roblox.com/t/a-reminder-about-third-party-apps-launchers-and-extensions/5027773
+12. https://create.roblox.com/docs/production/promotion/deeplinks
