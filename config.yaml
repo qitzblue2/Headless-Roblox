@@ -1,0 +1,25 @@
+# RCC configuration. Never put keys, tokens or passwords in this file:
+# RCC stores them in an encrypted vault (see /apikey and /login).
+
+general:
+  log_level: info        # error, warn, info, debug
+  # log_file: rcc.log
+
+performance:
+  max_memory_mb: 256     # above this, no new sessions are opened
+  max_sessions: 10
+  poll_interval: 3       # seconds between state reads while connected
+
+network:
+  connection_timeout: 30 # seconds
+  automatic_reconnect: true
+  reconnect_attempts: 5
+
+oauth:
+  # client_id: "1234567890"   # needed only for /login
+  redirect_port: 8765
+
+accounts:
+  - name: Main
+    # auto_connect: 123456789  # place ID to connect to at startup
+    # automatic_reconnect: false
